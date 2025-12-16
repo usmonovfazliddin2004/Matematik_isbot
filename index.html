@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Fazliddin Usmonov – Qadamli Isbot</title>
+
+  <!-- MathJax -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #f4f6fb;
+      margin: 40px;
+      line-height: 1.8;
+      color: #111;
+    }
+
+    section {
+      background: #ffffff;
+      padding: 30px;
+      margin-bottom: 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    }
+
+    h1, h2, h3 {
+      color: #1e3a8a;
+    }
+
+    .math {
+      background: #eef2ff;
+      padding: 12px;
+      margin: 12px 0;
+      border-left: 6px solid #4338ca;
+    }
+
+    .step {
+      margin-left: 20px;
+      margin-bottom: 15px;
+    }
+
+    .why {
+      color: #374151;
+      font-style: italic;
+      margin-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Matematik Modellarni Qadam-baqadam Isbotlash</h1>
+<p>
+Quyida har bir formula <b>birorta qadam tashlab ketmasdan</b>,
+har bir o‘zgarish sababini tushuntirgan holda isbotlanadi.
+</p>
+
+<!-- ================================================= -->
+<section>
+<h2>1. Bayes formulasi asosida optimal yechim</h2>
+
+<h3>Isbot maqsadi</h3>
+<p>
+Kuzatilgan signal <b>X</b> berilgan bo‘lsa,
+eng ehtimolli so‘zlar ketma-ketligi <b>W</b> ni topish.
+</p>
+
+<h3>1-qadam: Maqsadni matematik yozish</h3>
+<div class="math">
+$$
+\hat{W} = \arg\max_W P(W \mid X)
+$$
+</div>
+<p class="why">
+Bu yerda biz shartli ehtimollikni maksimal qilmoqchimiz.
+</p>
+
+<h3>2-qadam: Bayes teoremasini yozamiz</h3>
+<div class="math">
+$$
+P(W \mid X) = \frac{P(X \mid W)P(W)}{P(X)}
+$$
+</div>
+<p class="why">
+Bayes teoremasi shartli ehtimollikni boshqa ehtimolliklar orqali ifodalaydi.
+</p>
+
+<h3>3-qadam: Bayes formulani 1-qadamga qo‘yamiz</h3>
+<div class="math">
+$$
+\hat{W} = \arg\max_W \frac{P(X \mid W)P(W)}{P(X)}
+$$
+</div>
+
+<h3>4-qadam: $P(X)$ ni tahlil qilamiz</h3>
+<p>
+$P(X)$ — bu <b>faqat kuzatilgan signal</b>, u <b>W</b> ga bog‘liq emas.
+</p>
+
+<div class="math">
+$$
+P(X) = \text{const}
+$$
+</div>
+
+<h3>5-qadam: Arg max konstantani hisobga olmaydi</h3>
+<div class="math">
+$$
+\arg\max_W \frac{f(W)}{c} = \arg\max_W f(W)
+$$
+</div>
+
+<h3>6-qadam: Konstantani olib tashlaymiz</h3>
+<div class="math">
+$$
+\hat{W} = \arg\max_W P(X \mid W)P(W)
+$$
+</div>
+
+<h3>Isbot xulosasi</h3>
+<div class="math">
+$$
+\boxed{
+\hat{W} = \arg\max_W P(X \mid W)P(W)
+}
+$$
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<section>
+<h2>2. Attention mexanizmini qadamli isbotlash</h2>
+
+<h3>Isbot maqsadi</h3>
+<p>
+Query, Key va Value lar yordamida
+qaysi axborot muhimligini aniqlash.
+</p>
+
+<h3>1-qadam: O‘xshashlikni aniqlash</h3>
+<div class="math">
+$$
+\text{score}(Q,K) = QK^T
+$$
+</div>
+<p class="why">
+Dot product vektorlar o‘xshashligini o‘lchaydi.
+</p>
+
+<h3>2-qadam: Muammo aniqlash</h3>
+<p>
+Agar $d_k$ katta bo‘lsa:
+</p>
+
+<div class="math">
+$$
+QK^T \rightarrow \text{katta qiymatlar}
+$$
+</div>
+
+<h3>3-qadam: Dispersiyani hisoblash</h3>
+<div class="math">
+$$
+\text{Var}(QK^T) = d_k
+$$
+</div>
+
+<h3>4-qadam: Normallashtirish</h3>
+<div class="math">
+$$
+\frac{QK^T}{\sqrt{d_k}}
+$$
+</div>
+
+<h3>5-qadam: Natijani tekshirish</h3>
+<div class="math">
+$$
+\text{Var}\left(\frac{QK^T}{\sqrt{d_k}}\right) = 1
+$$
+</div>
+
+<h3>6-qadam: Ehtimollikka aylantirish</h3>
+<div class="math">
+$$
+\alpha = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)
+$$
+</div>
+
+<h3>7-qadam: Value bilan og‘irlikli yig‘indi</h3>
+<div class="math">
+$$
+\text{Attention}(Q,K,V) = \alpha V
+$$
+</div>
+
+<h3>Isbot xulosasi</h3>
+<div class="math">
+$$
+\boxed{
+\text{Attention}(Q,K,V)
+=
+\text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V
+}
+$$
+</div>
+
+</section>
+
+<!-- ================================================= -->
+<section>
+<h2>3. CTC formulasi qadamli isboti</h2>
+
+<h3>Isbot maqsadi</h3>
+<p>
+Kirish <b>x</b> bo‘yicha chiqish <b>y</b> ehtimolini hisoblash.
+</p>
+
+<h3>1-qadam: Alignment tushunchasi</h3>
+<p>
+Bitta <b>y</b> ga bir nechta <b>π</b> mos kelishi mumkin.
+</p>
+
+<h3>2-qadam: Vaqt bo‘yicha mustaqillik farazi</h3>
+<div class="math">
+$$
+P(\pi \mid x) = \prod_t P(\pi_t \mid x)
+$$
+</div>
+
+<h3>3-qadam: Barcha mos yo‘llarni hisobga olish</h3>
+<div class="math">
+$$
+P(y \mid x) = \sum_{\pi \in B^{-1}(y)} P(\pi \mid x)
+$$
+</div>
+
+<h3>4-qadam: 2-qadamni 3-qadamga qo‘yish</h3>
+<div class="math">
+$$
+P(y \mid x) =
+\sum_{\pi \in B^{-1}(y)}
+\prod_t P(\pi_t \mid x)
+$$
+</div>
+
+<h3>Isbot xulosasi</h3>
+<div class="math">
+$$
+\boxed{
+P(y \mid x) =
+\sum_{\pi \in B^{-1}(y)}
+\prod_t P(\pi_t \mid x)
+}
+$$
+</div>
+
+</section>
+
+</body>
+</html>
